@@ -115,6 +115,21 @@ Let Spot walk a route of waypoints by itself (the first waypoint is the start):
 ~/mujoco_env/bin/python walk.py --route bed_4,ward_door,lobby_door,dock
 ```
 
+Choose the view with `--camera`:
+
+| Option | View |
+|---|---|
+| `--camera follow` | behind Spot, following it (default) |
+| `--camera front` | Spot's own eyes, looking where it walks |
+| `--camera wrist` | the camera on the gripper (useful when the arm is reaching) |
+| `--camera free` | move the camera yourself with the mouse |
+
+```bash
+~/mujoco_env/bin/python walk.py --route dock,lobby_door,store_door,store_counter --camera front
+```
+
+In the viewer, `[` and `]` step through all cameras and Esc gives the free camera.
+
 Add `--headless` to run a route without a window and print Spot's position.
 Waypoint names: `dock`, `lobby_door`, `store_door`, `store_counter`, `ward_door`, `bed_1` … `bed_6`.
 

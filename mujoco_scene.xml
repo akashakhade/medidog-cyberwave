@@ -152,6 +152,7 @@
   </asset>
   <worldbody>
     <body name="f791032b2ab84f23a4102c36c24a30eb__body" pos="3.0 -4.0 0.62" quat="0.7071068 0.0 0.0 0.7071068">
+      <camera name="medidog_front" pos="0.45 0 0.12" xyaxes="0 -1 0 0 0 1" fovy="75" />
       <joint name="f791032b2ab84f23a4102c36c24a30eb__spawn" type="free" axis="0.0 0.0 1.0" />
       <inertial mass="0.001" pos="0 0 0" diaginertia="1e-07 1e-07 1e-07" />
       <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="mesh" mesh="body" material="body_762db5c8__tex_mat" />

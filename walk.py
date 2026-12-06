@@ -15,7 +15,12 @@ Route mode (Spot walks the waypoints by itself):
 Test without a window (prints where Spot gets to):
     python walk.py --route dock,lobby_door,store_door,store_counter --headless
 
-The camera follows Spot. Use --free-camera to move it yourself instead.
+Camera (--camera):
+    follow   behind Spot, following it (default)
+    front    Spot's own eyes, looking where it walks
+    wrist    the camera on the arm's gripper
+    free     move the camera yourself
+    In the viewer, Esc switches to the free camera.
 """
 
 from __future__ import annotations
@@ -28,7 +33,7 @@ import mujoco
 import numpy as np
 
 from medidog_sim import (
-    ARM_STOW, GRIPPER_OPEN, WAYPOINTS, WaypointFollower, WalkingPolicy, load_model, reset_home,
+    ARM, ARM_STOW, GRIPPER_OPEN, WAYPOINTS, WaypointFollower, WalkingPolicy, load_model, reset_home,
 )
 
 # GLFW key codes
@@ -109,17 +114,30 @@ def run_headless(sim: Sim, max_time: float):
     return 1
 
 
-def run_viewer(sim: Sim, free_camera: bool):
-    import mujoco.viewer
+FIXED_CAMERAS = {"front": "medidog_front", "wrist": ARM + "wrist_color_camera"}
 
-    keys = []
-    viewer = mujoco.viewer.launch_passive(sim.model, sim.data, key_callback=keys.append)
-    if not free_camera:
+
+def set_camera(viewer, sim: Sim, mode: str):
+    if mode == "follow":
         viewer.cam.type = mujoco.mjtCamera.mjCAMERA_TRACKING
         viewer.cam.trackbodyid = sim.rb.base_body
         viewer.cam.distance = 3.5
         viewer.cam.elevation = -20
         viewer.cam.azimuth = 200
+    elif mode in FIXED_CAMERAS:
+        cam_id = mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_CAMERA, FIXED_CAMERAS[mode])
+        if cam_id < 0:
+            raise SystemExit(f"camera {FIXED_CAMERAS[mode]} not found in the scene")
+        viewer.cam.type = mujoco.mjtCamera.mjCAMERA_FIXED
+        viewer.cam.fixedcamid = cam_id
+
+
+def run_viewer(sim: Sim, camera: str):
+    import mujoco.viewer
+
+    keys = []
+    viewer = mujoco.viewer.launch_passive(sim.model, sim.data, key_callback=keys.append)
+    set_camera(viewer, sim, camera)
 
     print(__doc__)
     reported = False
@@ -177,7 +195,8 @@ def main():
     ap.add_argument("--route", help="comma-separated waypoints; the first one is the start")
     ap.add_argument("--headless", action="store_true", help="no window; needs --route")
     ap.add_argument("--max-time", type=float, default=180.0, help="headless time limit in seconds")
-    ap.add_argument("--free-camera", action="store_true", help="do not follow Spot with the camera")
+    ap.add_argument("--camera", choices=["follow", "front", "wrist", "free"], default="follow",
+                    help="view to start with (default: follow)")
     args = ap.parse_args()
 
     route = parse_route(args.route) if args.route else []
@@ -186,7 +205,7 @@ def main():
         if not route:
             raise SystemExit("--headless needs --route")
         raise SystemExit(run_headless(sim, args.max_time))
-    run_viewer(sim, args.free_camera)
+    run_viewer(sim, args.camera)
 
 
 if __name__ == "__main__":
