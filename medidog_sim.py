@@ -158,9 +158,9 @@ class WalkingPolicy:
         data.ctrl[self.robot.leg_act] = self.robot.default_q + self.robot.action_scale * action
 
 
-def reset_home(model, data, robot: Robot, x=None, y=None, yaw=None):
+def reset_home(model, data, robot: Robot, x=None, y=None, yaw=None, use_key=True):
     """Put Spot in a standing pose with the arm folded (key "home" if present)."""
-    key = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home")
+    key = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_KEY, "home") if use_key else -1
     if key >= 0:
         mujoco.mj_resetDataKeyframe(model, data, key)
     else:
@@ -211,3 +211,78 @@ class WaypointFollower:
             vx = 0.0 if abs(heading_err) > 0.6 else max(0.25, min(0.5, 0.8 * dist)) * math.cos(heading_err)
             return vx, 0.0, wz
         return 0.0, 0.0, 0.0
+
+
+# --- arm ---------------------------------------------------------------------
+
+PINCH_OFFSET = np.array([0.0, 0.0, 0.125])  # point between the fingertips, in the gripper base frame
+
+
+def _rotvec(R):
+    """Rotation vector (axis * angle) of a rotation matrix."""
+    q = np.zeros(4)
+    mujoco.mju_mat2Quat(q, R.flatten())
+    v = np.zeros(3)
+    mujoco.mju_quat2Vel(v, q, 1.0)
+    return v
+
+
+def grasp_rotation(closing_dir):
+    """Gripper pointing straight down, fingers closing along `closing_dir` (a horizontal vector)."""
+    x = np.array([closing_dir[0], closing_dir[1], 0.0])
+    x /= np.linalg.norm(x)
+    z = np.array([0.0, 0.0, -1.0])
+    y = np.cross(z, x)
+    return np.column_stack([x, y, z])   # columns = gripper axes in world frame
+
+
+class ArmIK:
+    """Damped least-squares inverse kinematics for the Kinova arm on Spot."""
+
+    def __init__(self, model: mujoco.MjModel, robot: Robot):
+        self.model = model
+        self.robot = robot
+        self.scratch = mujoco.MjData(model)
+        self.grip_body = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_BODY, ARM + "robotiq_85_base_link")
+        self.arm_v = np.array([_joint_qadr(model, f"{ARM}joint_{i}")[1] for i in range(1, 7)])
+        jids = [mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, f"{ARM}joint_{i}") for i in range(1, 7)]
+        self.limited = np.array([model.jnt_limited[j] for j in jids], dtype=bool)
+        self.lo = np.array([model.jnt_range[j][0] for j in jids])
+        self.hi = np.array([model.jnt_range[j][1] for j in jids])
+
+    def pinch(self, d):
+        R = d.xmat[self.grip_body].reshape(3, 3)
+        return d.xpos[self.grip_body] + R @ PINCH_OFFSET, R
+
+    def solve(self, data, target_pos, target_rot, seed=None, iters=300, tol=2e-3):
+        """Arm joint angles that put the pinch point at target_pos with orientation target_rot.
+
+        Uses Spot's current base pose from `data`. Returns (q, position error in metres).
+        """
+        m, d, rb = self.model, self.scratch, self.robot
+        d.qpos[:] = data.qpos
+        if seed is not None:
+            d.qpos[rb.arm_q] = seed
+        jacp = np.zeros((3, m.nv))
+        jacr = np.zeros((3, m.nv))
+        err_pos = np.inf
+        for _ in range(iters):
+            mujoco.mj_kinematics(m, d)
+            mujoco.mj_comPos(m, d)
+            p, R = self.pinch(d)
+            e_pos = target_pos - p
+            e_rot = R @ _rotvec(R.T @ target_rot)
+            err_pos = np.linalg.norm(e_pos)
+            if err_pos < tol and np.linalg.norm(e_rot) < 0.02:
+                break
+            mujoco.mj_jac(m, d, jacp, jacr, p, self.grip_body)
+            J = np.vstack([jacp[:, self.arm_v], 0.3 * jacr[:, self.arm_v]])
+            e = np.concatenate([e_pos, 0.3 * e_rot])
+            dq = J.T @ np.linalg.solve(J @ J.T + 1e-4 * np.eye(6), e)
+            q = d.qpos[rb.arm_q] + np.clip(dq, -0.2, 0.2)
+            q[self.limited] = np.clip(q[self.limited], self.lo[self.limited], self.hi[self.limited])
+            d.qpos[rb.arm_q] = q
+        q = d.qpos[rb.arm_q].copy()
+        free = ~self.limited
+        q[free] = np.remainder(q[free] + math.pi, 2 * math.pi) - math.pi   # motors accept [-pi, pi]
+        return q, err_pos

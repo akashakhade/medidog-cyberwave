@@ -72,6 +72,8 @@ class Sim:
         reset_home(self.model, self.data, self.rb, x=x, y=y, yaw=yaw)
         self.policy.last_action[:] = 0
         self.policy.set_command(0, 0, 0)
+        self.arm_target = ARM_STOW.copy()   # arm joint targets (radians)
+        self.grip_target = GRIPPER_OPEN
         if self.route:
             self.follower = WaypointFollower([WAYPOINTS[n] for n in self.route[1:]])
 
@@ -80,8 +82,8 @@ class Sim:
         if self.follower is not None:
             self.policy.set_command(*self.follower.command(*self.rb.base_pose(self.data)))
         self.policy.act(self.data)
-        self.data.ctrl[self.rb.arm_act] = ARM_STOW      # keep the arm folded while walking
-        self.data.ctrl[self.rb.grip_act] = GRIPPER_OPEN
+        self.data.ctrl[self.rb.arm_act] = self.arm_target   # folded (STOW) unless a task moves it
+        self.data.ctrl[self.rb.grip_act] = self.grip_target
         for _ in range(self.rb.decimation):
             mujoco.mj_step(self.model, self.data)
 

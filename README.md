@@ -5,11 +5,16 @@ medicine parcel from the medical store and deliver it to a patient's bedside tab
 It was built on the [Cyberwave](https://cyberwave.com) cloud robotics platform and
 exported as a MuJoCo scene.
 
-> **Status: work in progress.** Spot now walks between rooms in plain MuJoCo, using
-> Cyberwave's walking policy. Pick and place are not done yet. See
+> **Status: the full mission works in local MuJoCo.** Spot walks to the medical store,
+> picks the parcel, walks to the ward and places it on the chosen bed's table, for all
+> 6 beds. The parcel's position still comes from the simulator, not the cameras. See
 > [Project status](#project-status).
 
 ---
+
+| Pick at the counter | Place on BED-4's table | Delivered |
+|---|---|---|
+| ![pick](docs/pick.png) | ![place](docs/place.png) | ![delivered](docs/delivered.png) |
 
 ## Mission
 
@@ -75,6 +80,7 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | `policy/` | the Spot walking policy (ONNX, MIT licence) and its settings |
 | `medidog_sim.py` | shared code: runs the walking policy, waypoints, start pose |
 | `walk.py` | walk Spot with the keyboard, or along a route of waypoints |
+| `deliver.py` | the full mission: fetch the parcel and deliver it to a bed |
 | `make_home_key.py` | rebuilds the `home` start pose saved in the scene |
 
 ## Open the scene in MuJoCo
@@ -97,6 +103,24 @@ In the viewer, drag to rotate, right-drag to pan and scroll to zoom. Press Space
 pause or resume.
 
 > The plain viewer has physics but no controller, so Spot will sag. Use `walk.py` to make it walk.
+
+## Run the delivery mission
+
+```bash
+~/mujoco_env/bin/python deliver.py --bed 4
+```
+
+Pick any bed from 1 to 6. `--camera front` or `--camera wrist` changes the view, and
+`--headless` runs without a window and only prints progress. One run takes about
+2.5 minutes of simulated time.
+
+How it works:
+
+1. Spot walks dock → lobby door → store door → counter, using the waypoint follower and the walking policy.
+2. It turns to face the counter and then holds its position. While the arm works, small velocity commands correct any drift.
+3. The arm moves above the parcel. Then it lowers and lifts in straight lines, using inverse kinematics (`ArmIK` in `medidog_sim.py`). The joint angles are recalculated every 0.02 s from Spot's current pose.
+4. The gripper closes and Spot carries the parcel in front of its body to the ward.
+5. Spot faces the bed's table, lowers the parcel onto it, opens the gripper, folds the arm and walks back to the dock.
 
 ## Make Spot walk
 
@@ -147,8 +171,9 @@ Waypoint names: `dock`, `lobby_door`, `store_door`, `store_counter`, `ward_door`
 | Scene fixes: level floor, test objects removed, `home` start pose | ✅ done |
 | Walking policy running in local MuJoCo | ✅ done (`walk.py`) |
 | Navigating between rooms (dock → store → BED-4 → dock) | ✅ works in local MuJoCo, about 80 s in all |
-| Picking the parcel at the counter | ❌ target was out of reach with the arm mounted at Spot's centre. Planned fix: mount the arm 0.25 m further forward |
-| Placing the parcel on a bedside table | ⏳ not yet tested |
+| Picking the parcel at the counter | ✅ works in local MuJoCo. Spot stands closer to the counter, and the parcel was made 12 × 6 × 10 cm so it fits the gripper (85 mm maximum opening) |
+| Placing the parcel on a bedside table | ✅ works for all 6 beds in local MuJoCo |
+| Full mission `deliver.py --bed 1…6` | ✅ all 6 beds pass (about 140–160 s of simulated time each) |
 | Delivery workflow (bed number as input) | ⏳ designed but not built. Cyberwave's AI workflow builder hit a backend quota limit, so it has to be built by hand in the editor |
 | Camera-based perception | ⏳ not used yet; object positions come from the simulator |
 | Second floor with stairs (original idea) | ❌ dropped: Cyberwave has no stair-climbing walking policy |
@@ -167,10 +192,9 @@ Input: `bed_number` (1–6)
 
 ## Next steps
 
-- [ ] Mount the arm further forward on Spot and record the ABOVE / GRASP / LIFT joint poses
-- [ ] Build the route workflow by hand and test dock → store → BED-4 → dock
-- [ ] Add pick and place to the workflow and run all 6 beds
+- [x] Pick and place with the arm, all 6 beds (local MuJoCo)
+- [ ] Build the same workflow by hand on Cyberwave
 - [x] Run the ONNX walking policy in local MuJoCo
-- [ ] Turn Spot to face the table at the end of a route
+- [x] Turn Spot to face the table at the end of a route
 - [ ] Use the cameras to find the parcel instead of simulator positions
 - [ ] Add a demo video and the Cyberwave share link

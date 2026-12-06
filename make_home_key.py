@@ -11,7 +11,7 @@ model, data = load_model()
 policy = WalkingPolicy(model)
 rb = policy.robot
 dock_x, dock_y = WAYPOINTS["dock"]
-reset_home(model, data, rb, x=dock_x, y=dock_y, yaw=math.pi / 2)
+reset_home(model, data, rb, x=dock_x, y=dock_y, yaw=math.pi / 2, use_key=False)
 data.qpos[rb.base_q + 2] = 0.56  # standing body height measured from the policy
 for _ in range(int(3.0 / rb.step_dt)):
     policy.act(data)
