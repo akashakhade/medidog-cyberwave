@@ -12,6 +12,10 @@ exported as a MuJoCo scene.
 
 ---
 
+![MediDog delivering medicine to BED-4](docs/medidog_bed4.gif)
+
+Full video (46 s, walking sped up 4×): [docs/medidog_bed4.mp4](docs/medidog_bed4.mp4)
+
 | Pick at the counter | Place on BED-4's table | Delivered |
 |---|---|---|
 | ![pick](docs/pick.png) | ![place](docs/place.png) | ![delivered](docs/delivered.png) |
@@ -81,6 +85,7 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | `medidog_sim.py` | shared code: runs the walking policy, waypoints, start pose |
 | `walk.py` | walk Spot with the keyboard, or along a route of waypoints |
 | `deliver.py` | the full mission: fetch the parcel and deliver it to a bed |
+| `make_video.py` | records the mission to `docs/` as an MP4 and a GIF (needs `ffmpeg`) |
 | `make_home_key.py` | rebuilds the `home` start pose saved in the scene |
 
 ## Open the scene in MuJoCo
@@ -121,6 +126,12 @@ How it works:
 3. The arm moves above the parcel. Then it lowers and lifts in straight lines, using inverse kinematics (`ArmIK` in `medidog_sim.py`). The joint angles are recalculated every 0.02 s from Spot's current pose.
 4. The gripper closes and Spot carries the parcel in front of its body to the ward.
 5. Spot faces the bed's table, lowers the parcel onto it, opens the gripper, folds the arm and walks back to the dock.
+
+To record your own video (with `sudo apt install ffmpeg` installed first):
+
+```bash
+~/mujoco_env/bin/python make_video.py --bed 2
+```
 
 ## Make Spot walk
 
@@ -197,4 +208,5 @@ Input: `bed_number` (1–6)
 - [x] Run the ONNX walking policy in local MuJoCo
 - [x] Turn Spot to face the table at the end of a route
 - [ ] Use the cameras to find the parcel instead of simulator positions
-- [ ] Add a demo video and the Cyberwave share link
+- [x] Add a demo video
+- [ ] Add the Cyberwave share link
