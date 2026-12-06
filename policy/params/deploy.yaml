@@ -1,0 +1,85 @@
+version: cyberwave.locomotion_policy_deploy.v1
+policy_family: isaac_lab_rsl_rl
+task: Spot-Flat
+
+source:
+  repository: lorinachey/boston-dynamics-spot-legged-locomotion-policy
+  revision: 3722611c72628d07076210cc0afb43eeda43c2df
+  path: checkpoints/spot_flat/model_19999.pt
+  sha256: 77fb4d2b658d5745663f648cf67ada3cb570b97834414c80f97f7740cf5a307b
+  license: mit
+
+contract_evidence:
+  model_card: https://huggingface.co/lorinachey/boston-dynamics-spot-legged-locomotion-policy
+  # The model card names the observation families but does not publish their
+  # serialized order. This matching official Isaac Sim example supplies the
+  # 48-element order, action scale, control rate, stance and reference ranges;
+  # the complete mapping is then independently exercised in MuJoCo tests.
+  isaac_sim_policy_example: https://docs.isaacsim.omniverse.nvidia.com/4.5.0/robot_simulation/ext_isaacsim_robot_policy_example.html
+  isaac_sim_environment_url: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/4.5/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml
+  isaac_sim_environment_sha256: 397440818604ca7cf0cb79c6012325f2bba292029ad0c2d5df5fd64b531d2dbc
+
+model:
+  format: onnx_external_data
+  export_toolchain:
+    torch: 2.12.0
+    onnx: 1.22.0
+    onnxruntime_validation: 1.26.0
+  graph: policy.onnx
+  graph_sha256: 421ea0d77561a866d8ee47039fce4ed003e4afc45aeb398eb2ac0d484fdf225a
+  data: policy.onnx.data
+  data_sha256: 0717b048f06ed8167b1a3adb41ec0e9354737dd48c76df723b1d57a781620e4e
+  input_name: obs
+  input_shape: [1, 48]
+  output_name: actions
+  output_shape: [1, 12]
+  opset: 17
+
+step_dt: 0.02
+observation_terms:
+  - base_lin_vel
+  - base_ang_vel
+  - projected_gravity
+  - velocity_commands
+  - joint_pos
+  - joint_vel
+  - actions
+
+# Isaac Sim exposes this articulation breadth-first. The policy fails the
+# compatibility gate with the catalog URDF's leg-major order.
+joint_order:
+  - front_left_hip_x
+  - front_right_hip_x
+  - rear_left_hip_x
+  - rear_right_hip_x
+  - front_left_hip_y
+  - front_right_hip_y
+  - rear_left_hip_y
+  - rear_right_hip_y
+  - front_left_knee
+  - front_right_knee
+  - rear_left_knee
+  - rear_right_knee
+
+default_joint_pos: [0.1, -0.1, 0.1, -0.1, 0.9, 0.9, 1.1, 1.1, -1.5, -1.5, -1.5, -1.5]
+action_scale: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
+
+# Runtime gains selected by the Phase 2 settle gate. The source Isaac Lab task
+# used 60.0 / 1.5; compatibility with this imported articulation was verified
+# using the stronger catalog gains below.
+stiffness: [100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0, 160.0, 160.0, 160.0, 160.0]
+damping: [3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 5.0, 5.0, 5.0, 5.0]
+effort_limit: [45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 45.0, 115.0, 115.0, 115.0, 115.0]
+gravity_compensation: false
+
+# Clamp runtime requests to the envelope exercised by the Phase 3 compatibility
+# gate. The broader matching Isaac example ranges are recorded for provenance,
+# but are not silently treated as validated for this separately trained model.
+command_ranges:
+  lin_vel_x: [-0.4, 0.5]
+  lin_vel_y: [-0.35, 0.35]
+  ang_vel_z: [-0.5, 0.5]
+reference_command_ranges:
+  lin_vel_x: [-2.0, 3.0]
+  lin_vel_y: [-1.5, 1.5]
+  ang_vel_z: [-2.0, 2.0]

@@ -5,8 +5,8 @@ medicine parcel from the medical store and deliver it to a patient's bedside tab
 It was built on the [Cyberwave](https://cyberwave.com) cloud robotics platform and
 exported as a MuJoCo scene.
 
-> **Status: work in progress.** The robot, the world and the mission plan are done.
-> The robot has **not yet** completed a full pick-and-deliver run. See
+> **Status: work in progress.** Spot now walks between rooms in plain MuJoCo, using
+> Cyberwave's walking policy. Pick and place are not done yet. See
 > [Project status](#project-status).
 
 ---
@@ -72,6 +72,10 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | `mujoco_scene.xml` | the full MuJoCo scene: hospital, Spot, Kinova arm and gripper |
 | `assets/` | meshes and textures the scene loads |
 | `simulation_policy_manifest.json` | where Cyberwave's Spot walking policy (ONNX) comes from and how it is wired to the joints |
+| `policy/` | the Spot walking policy (ONNX, MIT licence) and its settings |
+| `medidog_sim.py` | shared code: runs the walking policy, waypoints, start pose |
+| `walk.py` | walk Spot with the keyboard, or along a route of waypoints |
+| `make_home_key.py` | rebuilds the `home` start pose saved in the scene |
 
 ## Open the scene in MuJoCo
 
@@ -80,7 +84,7 @@ On Ubuntu, use a virtual environment so the system Python and ROS 2 are left alo
 ```bash
 sudo apt install -y python3-venv python3-full
 python3 -m venv ~/mujoco_env
-~/mujoco_env/bin/pip install mujoco
+~/mujoco_env/bin/pip install -r requirements.txt
 ```
 
 Then, from this folder:
@@ -92,9 +96,27 @@ Then, from this folder:
 In the viewer, drag to rotate, right-drag to pan and scroll to zoom. Press Space to
 pause or resume.
 
-> On its own, the exported scene has physics but no controller, so Spot will sag or fall.
-> On Cyberwave it walks with the ONNX policy listed in `simulation_policy_manifest.json`.
-> Running that policy locally is a planned next step.
+> The plain viewer has physics but no controller, so Spot will sag. Use `walk.py` to make it walk.
+
+## Make Spot walk
+
+```bash
+~/mujoco_env/bin/python walk.py
+```
+
+The camera follows Spot. Keys: **Up/Down** speed, **Left/Right** turn,
+**Page Up/Page Down** step sideways, **End** stop, **Home** back to the dock.
+
+Let Spot walk a route of waypoints by itself (the first waypoint is the start):
+
+```bash
+~/mujoco_env/bin/python walk.py --route dock,lobby_door,store_door,store_counter
+~/mujoco_env/bin/python walk.py --route store_counter,store_door,ward_door,bed_4
+~/mujoco_env/bin/python walk.py --route bed_4,ward_door,lobby_door,dock
+```
+
+Add `--headless` to run a route without a window and print Spot's position.
+Waypoint names: `dock`, `lobby_door`, `store_door`, `store_counter`, `ward_door`, `bed_1` … `bed_6`.
 
 ## Project status
 
@@ -107,7 +129,9 @@ pause or resume.
 | Hospital world: rooms, furniture, 6 beds + tables | ✅ built |
 | Waypoints, with clearance checks around furniture | ✅ set up |
 | Exported scene opens in the local MuJoCo viewer | ✅ done |
-| Navigating between rooms (dock → store → ward) | ⏳ not yet tested |
+| Scene fixes: level floor, test objects removed, `home` start pose | ✅ done |
+| Walking policy running in local MuJoCo | ✅ done (`walk.py`) |
+| Navigating between rooms (dock → store → BED-4 → dock) | ✅ works in local MuJoCo, about 80 s in all |
 | Picking the parcel at the counter | ❌ target was out of reach with the arm mounted at Spot's centre. Planned fix: mount the arm 0.25 m further forward |
 | Placing the parcel on a bedside table | ⏳ not yet tested |
 | Delivery workflow (bed number as input) | ⏳ designed but not built. Cyberwave's AI workflow builder hit a backend quota limit, so it has to be built by hand in the editor |
@@ -131,6 +155,7 @@ Input: `bed_number` (1–6)
 - [ ] Mount the arm further forward on Spot and record the ABOVE / GRASP / LIFT joint poses
 - [ ] Build the route workflow by hand and test dock → store → BED-4 → dock
 - [ ] Add pick and place to the workflow and run all 6 beds
-- [ ] Run the ONNX walking policy in local MuJoCo
+- [x] Run the ONNX walking policy in local MuJoCo
+- [ ] Turn Spot to face the table at the end of a route
 - [ ] Use the cameras to find the parcel instead of simulator positions
 - [ ] Add a demo video and the Cyberwave share link

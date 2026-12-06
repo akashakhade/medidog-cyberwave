@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <mujoco model="env_4946ab6a-22d8-4113-a549-cf217e02415e">
   <compiler angle="radian" autolimits="true" assetdir="assets" />
   <option integrator="implicitfast" noslip_iterations="10" />
@@ -18,12 +17,10 @@
   </default>
   <asset>
     <material name="procedural__floor__0_material" rgba="0.39215686274509803 0.4549019607843137 0.5450980392156862 1.0" />
-    <material name="procedural__table__0_material" rgba="0.9764705882352941 0.45098039215686275 0.08627450980392157 1.0" />
     <material name="procedural__table__1_material" rgba="0.9764705882352941 0.45098039215686275 0.08627450980392157 1.0" />
     <material name="procedural__table__2_material" rgba="0.9764705882352941 0.45098039215686275 0.08627450980392157 1.0" />
     <material name="procedural__table__3_material" rgba="0.9764705882352941 0.45098039215686275 0.08627450980392157 1.0" />
     <material name="procedural__table__4_material" rgba="0.9764705882352941 0.45098039215686275 0.08627450980392157 1.0" />
-    <material name="procedural__blue_box__0_material" rgba="0.0 0.0 1.0 1.0" />
     <material name="procedural__corridor_top_1__0_material" rgba="0.5803921568627451 0.6392156862745098 0.7215686274509804 1.0" />
     <material name="procedural__reception_desk__0_material" rgba="0.5450980392156862 0.27058823529411763 0.07450980392156863 1.0" />
     <material name="procedural__med_shelves__0_material" rgba="0.6313725490196078 0.3843137254901961 0.027450980392156862 1.0" />
@@ -108,7 +105,51 @@
     <mesh name="left_finger_tip_1" file="left_finger_tip.stl" scale="1.0 1.0 1.0" inertia="convex" />
     <mesh name="right_finger_tip" file="right_finger_tip_271a6232.obj" scale="1.0 1.0 1.0" inertia="shell" />
     <mesh name="right_finger_tip_1" file="right_finger_tip.stl" scale="1.0 1.0 1.0" inertia="convex" />
-  <texture name="body_762db5c8__tex" type="2d" file="body_762db5c8.png" /><material name="body_762db5c8__tex_mat" texture="body_762db5c8__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_left_hip_5ad6b860__tex" type="2d" file="front_left_hip_5ad6b860.png" /><material name="front_left_hip_5ad6b860__tex_mat" texture="front_left_hip_5ad6b860__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_left_upper_leg_bf264b76__tex" type="2d" file="front_left_upper_leg_bf264b76.png" /><material name="front_left_upper_leg_bf264b76__tex_mat" texture="front_left_upper_leg_bf264b76__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_left_lower_leg_451daa3f__tex" type="2d" file="front_left_lower_leg_451daa3f.png" /><material name="front_left_lower_leg_451daa3f__tex_mat" texture="front_left_lower_leg_451daa3f__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_right_hip_37d55e85__tex" type="2d" file="front_right_hip_37d55e85.png" /><material name="front_right_hip_37d55e85__tex_mat" texture="front_right_hip_37d55e85__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_right_upper_leg_90811a89__tex" type="2d" file="front_right_upper_leg_90811a89.png" /><material name="front_right_upper_leg_90811a89__tex_mat" texture="front_right_upper_leg_90811a89__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="front_right_lower_leg_be4a1178__tex" type="2d" file="front_right_lower_leg_be4a1178.png" /><material name="front_right_lower_leg_be4a1178__tex_mat" texture="front_right_lower_leg_be4a1178__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_left_hip_942d4dba__tex" type="2d" file="rear_left_hip_942d4dba.png" /><material name="rear_left_hip_942d4dba__tex_mat" texture="rear_left_hip_942d4dba__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_left_upper_leg_9e4c4c64__tex" type="2d" file="rear_left_upper_leg_9e4c4c64.png" /><material name="rear_left_upper_leg_9e4c4c64__tex_mat" texture="rear_left_upper_leg_9e4c4c64__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_left_lower_leg_2725d4ba__tex" type="2d" file="rear_left_lower_leg_2725d4ba.png" /><material name="rear_left_lower_leg_2725d4ba__tex_mat" texture="rear_left_lower_leg_2725d4ba__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_right_hip_d528b6e6__tex" type="2d" file="rear_right_hip_d528b6e6.png" /><material name="rear_right_hip_d528b6e6__tex_mat" texture="rear_right_hip_d528b6e6__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_right_upper_leg_1ee51357__tex" type="2d" file="rear_right_upper_leg_1ee51357.png" /><material name="rear_right_upper_leg_1ee51357__tex_mat" texture="rear_right_upper_leg_1ee51357__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="rear_right_lower_leg_9f815119__tex" type="2d" file="rear_right_lower_leg_9f815119.png" /><material name="rear_right_lower_leg_9f815119__tex_mat" texture="rear_right_lower_leg_9f815119__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="robotiq_base_0fb3cc48__tex" type="2d" file="robotiq_base_0fb3cc48.png" /><material name="robotiq_base_0fb3cc48__tex_mat" texture="robotiq_base_0fb3cc48__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="left_knuckle_3e08ca89__tex" type="2d" file="left_knuckle_3e08ca89.png" /><material name="left_knuckle_3e08ca89__tex_mat" texture="left_knuckle_3e08ca89__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="right_knuckle_690ff8e6__tex" type="2d" file="right_knuckle_690ff8e6.png" /><material name="right_knuckle_690ff8e6__tex_mat" texture="right_knuckle_690ff8e6__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="left_finger_b5c4992c__tex" type="2d" file="left_finger_b5c4992c.png" /><material name="left_finger_b5c4992c__tex_mat" texture="left_finger_b5c4992c__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="right_finger_3815db24__tex" type="2d" file="right_finger_3815db24.png" /><material name="right_finger_3815db24__tex_mat" texture="right_finger_3815db24__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="left_inner_knuckle_9a66b0c0__tex" type="2d" file="left_inner_knuckle_9a66b0c0.png" /><material name="left_inner_knuckle_9a66b0c0__tex_mat" texture="left_inner_knuckle_9a66b0c0__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="right_inner_knuckle_c799aab5__tex" type="2d" file="right_inner_knuckle_c799aab5.png" /><material name="right_inner_knuckle_c799aab5__tex_mat" texture="right_inner_knuckle_c799aab5__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="left_finger_tip_8e2c7e91__tex" type="2d" file="left_finger_tip_8e2c7e91.png" /><material name="left_finger_tip_8e2c7e91__tex_mat" texture="left_finger_tip_8e2c7e91__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /><texture name="right_finger_tip_271a6232__tex" type="2d" file="right_finger_tip_271a6232.png" /><material name="right_finger_tip_271a6232__tex_mat" texture="right_finger_tip_271a6232__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" /></asset>
+    <texture name="body_762db5c8__tex" type="2d" file="body_762db5c8.png" />
+    <material name="body_762db5c8__tex_mat" texture="body_762db5c8__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_left_hip_5ad6b860__tex" type="2d" file="front_left_hip_5ad6b860.png" />
+    <material name="front_left_hip_5ad6b860__tex_mat" texture="front_left_hip_5ad6b860__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_left_upper_leg_bf264b76__tex" type="2d" file="front_left_upper_leg_bf264b76.png" />
+    <material name="front_left_upper_leg_bf264b76__tex_mat" texture="front_left_upper_leg_bf264b76__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_left_lower_leg_451daa3f__tex" type="2d" file="front_left_lower_leg_451daa3f.png" />
+    <material name="front_left_lower_leg_451daa3f__tex_mat" texture="front_left_lower_leg_451daa3f__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_right_hip_37d55e85__tex" type="2d" file="front_right_hip_37d55e85.png" />
+    <material name="front_right_hip_37d55e85__tex_mat" texture="front_right_hip_37d55e85__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_right_upper_leg_90811a89__tex" type="2d" file="front_right_upper_leg_90811a89.png" />
+    <material name="front_right_upper_leg_90811a89__tex_mat" texture="front_right_upper_leg_90811a89__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="front_right_lower_leg_be4a1178__tex" type="2d" file="front_right_lower_leg_be4a1178.png" />
+    <material name="front_right_lower_leg_be4a1178__tex_mat" texture="front_right_lower_leg_be4a1178__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_left_hip_942d4dba__tex" type="2d" file="rear_left_hip_942d4dba.png" />
+    <material name="rear_left_hip_942d4dba__tex_mat" texture="rear_left_hip_942d4dba__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_left_upper_leg_9e4c4c64__tex" type="2d" file="rear_left_upper_leg_9e4c4c64.png" />
+    <material name="rear_left_upper_leg_9e4c4c64__tex_mat" texture="rear_left_upper_leg_9e4c4c64__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_left_lower_leg_2725d4ba__tex" type="2d" file="rear_left_lower_leg_2725d4ba.png" />
+    <material name="rear_left_lower_leg_2725d4ba__tex_mat" texture="rear_left_lower_leg_2725d4ba__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_right_hip_d528b6e6__tex" type="2d" file="rear_right_hip_d528b6e6.png" />
+    <material name="rear_right_hip_d528b6e6__tex_mat" texture="rear_right_hip_d528b6e6__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_right_upper_leg_1ee51357__tex" type="2d" file="rear_right_upper_leg_1ee51357.png" />
+    <material name="rear_right_upper_leg_1ee51357__tex_mat" texture="rear_right_upper_leg_1ee51357__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="rear_right_lower_leg_9f815119__tex" type="2d" file="rear_right_lower_leg_9f815119.png" />
+    <material name="rear_right_lower_leg_9f815119__tex_mat" texture="rear_right_lower_leg_9f815119__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="robotiq_base_0fb3cc48__tex" type="2d" file="robotiq_base_0fb3cc48.png" />
+    <material name="robotiq_base_0fb3cc48__tex_mat" texture="robotiq_base_0fb3cc48__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="left_knuckle_3e08ca89__tex" type="2d" file="left_knuckle_3e08ca89.png" />
+    <material name="left_knuckle_3e08ca89__tex_mat" texture="left_knuckle_3e08ca89__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="right_knuckle_690ff8e6__tex" type="2d" file="right_knuckle_690ff8e6.png" />
+    <material name="right_knuckle_690ff8e6__tex_mat" texture="right_knuckle_690ff8e6__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="left_finger_b5c4992c__tex" type="2d" file="left_finger_b5c4992c.png" />
+    <material name="left_finger_b5c4992c__tex_mat" texture="left_finger_b5c4992c__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="right_finger_3815db24__tex" type="2d" file="right_finger_3815db24.png" />
+    <material name="right_finger_3815db24__tex_mat" texture="right_finger_3815db24__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="left_inner_knuckle_9a66b0c0__tex" type="2d" file="left_inner_knuckle_9a66b0c0.png" />
+    <material name="left_inner_knuckle_9a66b0c0__tex_mat" texture="left_inner_knuckle_9a66b0c0__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="right_inner_knuckle_c799aab5__tex" type="2d" file="right_inner_knuckle_c799aab5.png" />
+    <material name="right_inner_knuckle_c799aab5__tex_mat" texture="right_inner_knuckle_c799aab5__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="left_finger_tip_8e2c7e91__tex" type="2d" file="left_finger_tip_8e2c7e91.png" />
+    <material name="left_finger_tip_8e2c7e91__tex_mat" texture="left_finger_tip_8e2c7e91__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+    <texture name="right_finger_tip_271a6232__tex" type="2d" file="right_finger_tip_271a6232.png" />
+    <material name="right_finger_tip_271a6232__tex_mat" texture="right_finger_tip_271a6232__tex" texrepeat="1 1" texuniform="false" specular="0.2" shininess="0.3" />
+  </asset>
   <worldbody>
     <body name="f791032b2ab84f23a4102c36c24a30eb__body" pos="3.0 -4.0 0.62" quat="0.7071068 0.0 0.0 0.7071068">
       <joint name="f791032b2ab84f23a4102c36c24a30eb__spawn" type="free" axis="0.0 0.0 1.0" />
@@ -313,35 +354,9 @@
         </body>
       </body>
     </body>
-    <body name="procedural__floor__0" pos="12.0 0.0 0.050000499999999996" quat="0.9998008792110638 0.019954997589177022 0.0 0.0">
+    <body name="procedural__floor__0" pos="12.0 0.0 -0.0499" quat="1.0 0.0 0.0 0.0">
       <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="15.0 8.0 0.05" material="procedural__floor__0_material" />
       <geom group="3" name="procedural__floor__0_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="15.0 8.0 0.05" contype="1" conaffinity="1" friction="0.6 0.8 0.01" />
-    </body>
-    <body name="procedural__table__0" pos="-10.0 -10.0 0.71" quat="0.7071067811865475 0.0 0.0 0.7071067811865475">
-      <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.5 0.3 0.04" material="procedural__table__0_material" />
-      <geom group="3" name="procedural__table__0_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.5 0.3 0.04" contype="1" conaffinity="1" friction="0.4 0.55 0.01" />
-      <body name="procedural__table__1" pos="-0.4700000000000024 -0.2699999999999996 -0.37499999999999994" quat="1.0000000000000002 0.0 0.0 0.0">
-        <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.03 0.03 0.335" material="procedural__table__1_material" />
-        <geom group="3" name="procedural__table__1_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.03 0.03 0.335" contype="1" conaffinity="1" friction="0.4 0.55 0.01" />
-      </body>
-      <body name="procedural__table__2" pos="-0.4700000000000024 0.2699999999999996 -0.37499999999999994" quat="1.0000000000000002 0.0 0.0 0.0">
-        <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.03 0.03 0.335" material="procedural__table__2_material" />
-        <geom group="3" name="procedural__table__2_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.03 0.03 0.335" contype="1" conaffinity="1" friction="0.4 0.55 0.01" />
-      </body>
-      <body name="procedural__table__3" pos="0.46999999999999886 -0.2699999999999996 -0.37499999999999994" quat="1.0000000000000002 0.0 0.0 0.0">
-        <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.03 0.03 0.335" material="procedural__table__3_material" />
-        <geom group="3" name="procedural__table__3_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.03 0.03 0.335" contype="1" conaffinity="1" friction="0.4 0.55 0.01" />
-      </body>
-      <body name="procedural__table__4" pos="0.46999999999999886 0.2699999999999996 -0.37499999999999994" quat="1.0000000000000002 0.0 0.0 0.0">
-        <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.03 0.03 0.335" material="procedural__table__4_material" />
-        <geom group="3" name="procedural__table__4_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.03 0.03 0.335" contype="1" conaffinity="1" friction="0.4 0.55 0.01" />
-      </body>
-    </body>
-    <body name="procedural__blue_box__0" pos="-10.0 -10.0 0.04" quat="1.0 0.0 0.0 0.0">
-      <joint name="procedural__blue_box__0_free" type="free" axis="0.0 0.0 1.0" />
-      <inertial mass="0.5" pos="0.0 0.0 0.0" diaginertia="0.0006833333333333334 0.0012041666666666665 0.0013541666666666667" />
-      <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="0.075 0.05 0.04" material="procedural__blue_box__0_material" />
-      <geom group="3" name="procedural__blue_box__0_collision" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="collision" type="box" size="0.075 0.05 0.04" contype="1" conaffinity="1" friction="0.5 0.65 0.01" />
     </body>
     <body name="procedural__corridor_top_1__0" pos="4.125 1.25 1.4" quat="1.0 0.0 0.0 0.0">
       <geom group="2" pos="0.0 0.0 0.0" quat="1.0 0.0 0.0 0.0" class="visual" contype="0" conaffinity="0" type="box" size="4.125 0.1 1.4" material="procedural__corridor_top_1__0_material" />
@@ -585,4 +600,7 @@
     <position name="77b05d663d3f4e8aae0e96068b2c4326__robotiq_85_left_knuckle_joint_position" joint="77b05d663d3f4e8aae0e96068b2c4326__robotiq_85_left_knuckle_joint" ctrlrange="0.0 0.8" forcerange="-5.0 5.0" kp="100.0" kv="10.0" />
   </actuator>
   <sensor />
+  <keyframe>
+    <key name="home" qpos="3.00001 -4.00004 0.516513 0.706907 0.000324343 -0.000202334 0.707306 -0.0562399 1.15947 -1.36448 -0.00625731 1.11143 -1.40378 0.0887857 1.00464 -1.46585 0.0410727 1.09363 -1.52568 0.000488809 0.2595 2.2748 -0.000185623 -0.956651 1.57002 -0.000122401 0.00012017 0.000257467 -0.000173444 -0.000164214 0.000113653 3 -5.5 0.49999 1 -3.32648e-17 -1.23141e-12 2.15512e-18 5 0.898836 0.44999 1 4.95685e-17 9.55575e-20 1.62782e-10 12 -0.898836 0.44999 1 3.09053e-17 -1.14674e-17 3.83625e-11 9 2.6003 0.42499 1 1.30266e-07 1.51414e-14 4.93072e-09 9 2.39952 0.889914 1 1.17118e-07 -2.18783e-11 -9.45963e-08 16.5 3.99914 0.29999 1 1.53309e-12 8.75664e-16 7.40786e-09 16.5 2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18 19 3.99914 0.29999 1 1.53309e-12 8.75664e-16 7.40786e-09 19 2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18 21.5 3.99914 0.29999 1 1.53444e-12 8.41164e-16 7.40786e-09 21.5 2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18 16.5 -3.99992 0.29999 1 1.57443e-12 8.87109e-16 5.99172e-11 16.5 -2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18 19 -3.99992 0.29999 1 1.57443e-12 8.87109e-16 5.99172e-11 19 -2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18 21.5 -3.99992 0.29999 1 1.514e-12 8.8519e-16 5.99173e-11 21.5 -2.7 0.42499 1 5.30504e-17 1.82186e-19 -4.22434e-18" ctrl="-0.0562399 1.15947 -1.36448 -0.00625731 1.11143 -1.40378 0.0887857 1.00464 -1.46585 0.0410727 1.09363 -1.52568 0 0.26 2.27 0 -0.96 1.57 0" />
+  </keyframe>
 </mujoco>
