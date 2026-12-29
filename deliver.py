@@ -169,6 +169,13 @@ class Mission:
     def parcel_pos(self):
         return self.sim.data.xpos[self.parcel].copy()
 
+    def parcel_on_table(self):
+        """True if the parcel is resting on the requested bed's table."""
+        p = self.parcel_pos()
+        bx = BED_X[self.bed]
+        side = bed_side(self.bed)
+        return abs(p[0] - bx) < 0.25 and 2.5 < side * p[1] < 2.9 and abs(p[2] - (TABLE_TOP + PARCEL_HALF_HEIGHT)) < 0.03
+    
     def carry(self):
         pos, forward = self.spot_frame(CARRY_OFFSET)
         q = self.solve(pos, grasp_rotation(forward), seed=self.sim.arm_target)
@@ -239,14 +246,13 @@ class Mission:
             yield from self.place()
             yield from self.wait(1.0)
             p = self.parcel_pos()
-            on_table = abs(p[0] - bx) < 0.25 and 2.5 < side * p[1] < 2.9 and abs(p[2] - (TABLE_TOP + PARCEL_HALF_HEIGHT)) < 0.03
+            on_table = self.parcel_on_table()
             self.log("  parcel is on the table" if on_table else f"  parcel ended at {np.round(p, 2)}, not on the table")
             self.end_stage(4)
             self.start_stage("5/5 returning to the dock")
             yield from self.walk([(bx, 0.0), WAYPOINTS["ward_door"], WAYPOINTS["lobby_door"], WAYPOINTS["dock"]])
             self.end_stage(5)
-            p = self.parcel_pos()
-            on_table = abs(p[0] - bx) < 0.25 and 2.5 < side * p[1] < 2.9 and abs(p[2] - (TABLE_TOP + PARCEL_HALF_HEIGHT)) < 0.03
+            on_table = self.parcel_on_table()
             self.result = on_table
             self.log(f"Delivered to BED-{self.bed}." if on_table else "Mission finished, but the parcel is not on the table.")
         except RuntimeError as e:
