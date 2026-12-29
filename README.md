@@ -1,9 +1,12 @@
 # MediDog: Autonomous Medicine Delivery (Cyberwave + MuJoCo)
 
-A simulated hospital in which a quadruped robot with a robot arm is meant to fetch a
-medicine parcel from the medical store and deliver it to a patient's bedside table.
-It was built on the [Cyberwave](https://cyberwave.com) cloud robotics platform and
-exported as a MuJoCo scene.
+**A project by Akash S Akhade**
+
+MediDog is a simulated hospital robot: a Boston Dynamics Spot with a Kinova arm that
+collects a medicine parcel from the medical store and delivers it to the bedside table
+of any of 6 patients. I started it in a one-day hands-on session on the
+[Cyberwave](https://cyberwave.com) robotics platform, then took it further in local
+MuJoCo until the full delivery worked.
 
 > **Status: the full mission works in local MuJoCo.** Spot walks to the medical store,
 > picks the parcel, walks to the ward and places it on the chosen bed's table, for all
@@ -19,6 +22,18 @@ Full video (46 s, walking sped up 4×): [docs/medidog_bed4.mp4](docs/medidog_bed
 | Pick at the counter | Place on BED-4's table | Delivered |
 |---|---|---|
 | ![pick](docs/pick.png) | ![place](docs/place.png) | ![delivered](docs/delivered.png) |
+
+## My role
+
+- **Concept:** defined the goal, the rules and the delivery mission
+- **Simulation world:** created the hospital, robot setup and 12 waypoints in my
+  Cyberwave workspace, using its editor and AI assistant
+  ([my original scene](docs/cyberwave/original_scene.xml))
+- **Direction:** decided what to build next as the project moved from Cyberwave to local MuJoCo
+- **Testing:** ran the full delivery on my own computer for beds on both sides of the ward
+
+**Tools and credits:** most of the Python code was written with Claude Code. The robot
+models and the Spot walking policy are third-party.
 
 ## Mission
 
@@ -79,6 +94,7 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | File | What it is |
 |---|---|
 | `mujoco_scene.xml` | the full MuJoCo scene: hospital, Spot, Kinova arm and gripper |
+| `docs/cyberwave/original_scene.xml` | the original scene exported from Cyberwave, kept as a record |
 | `assets/` | meshes and textures the scene loads |
 | `simulation_policy_manifest.json` | where Cyberwave's Spot walking policy (ONNX) comes from and how it is wired to the joints |
 | `policy/` | the Spot walking policy (ONNX, MIT licence) and its settings |
@@ -133,6 +149,19 @@ To record your own video (with `sudo apt install ffmpeg` installed first):
 ~/mujoco_env/bin/python make_video.py --bed 2
 ```
 
+### Time per stage (my test runs)
+
+| Stage | BED-4 | BED-2 |
+|---|---|---|
+| 1. Walk to the counter | 33.8 s | 33.8 s |
+| 2. Pick the parcel | 13.1 s | 13.1 s |
+| 3. Walk to the bed | 36.0 s | 43.6 s |
+| 4. Place the parcel | 13.1 s | 13.1 s |
+| 5. Return to the dock | 44.6 s | 50.0 s |
+| **Total** | **140.6 s** | **153.7 s** |
+
+Walking takes more than 80% of the mission, so faster walking would save the most time.
+
 ## Make Spot walk
 
 ```bash
@@ -185,6 +214,7 @@ Waypoint names: `dock`, `lobby_door`, `store_door`, `store_counter`, `ward_door`
 | Picking the parcel at the counter | ✅ works in local MuJoCo. Spot stands closer to the counter, and the parcel was made 12 × 6 × 10 cm so it fits the gripper (85 mm maximum opening) |
 | Placing the parcel on a bedside table | ✅ works for all 6 beds in local MuJoCo |
 | Full mission `deliver.py --bed 1…6` | ✅ all 6 beds pass (about 140–160 s of simulated time each) |
+| Time printed for each mission stage | ✅ done |
 | Delivery workflow (bed number as input) | ⏳ designed but not built. Cyberwave's AI workflow builder hit a backend quota limit, so it has to be built by hand in the editor |
 | Camera-based perception | ⏳ not used yet; object positions come from the simulator |
 | Second floor with stairs (original idea) | ❌ dropped: Cyberwave has no stair-climbing walking policy |
