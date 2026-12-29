@@ -54,6 +54,14 @@ class Mission:
         self.parcel = mujoco.mj_name2id(sim.model, mujoco.mjtObj.mjOBJ_BODY, PARCEL)
         self.result = None
         self.hold = None   # (x, y, yaw) Spot keeps while the arm works
+    
+    def start_stage(self, message):
+        self.stage_start = self.sim.data.time
+        self.log(message)
+
+    def end_stage(self, number):
+        took = self.sim.data.time - self.stage_start
+        self.log(f"  stage {number} took {took:.1f} s")
 
     def hold_command(self):
         """Small corrections that keep Spot on its spot while the arm moves."""
@@ -216,22 +224,27 @@ class Mission:
         bx = BED_X[self.bed]
         stand = (bx, side * TABLE_STAND_Y)
         try:
-            self.log("1/5 walking to the medical store counter")
+            self.start_stage("1/5 walking to the medical store counter")
             yield from self.walk([WAYPOINTS["lobby_door"], WAYPOINTS["store_door"], COUNTER_STAND], STAND_TOL)
             yield from self.turn_to(math.pi / 2)
-            self.log("2/5 picking the parcel")
+            self.end_stage(1)
+            self.start_stage("2/5 picking the parcel")
             yield from self.pick()
-            self.log(f"3/5 walking to BED-{self.bed}")
+            self.end_stage(2)
+            self.start_stage(f"3/5 walking to BED-{self.bed}")
             yield from self.walk([WAYPOINTS["store_door"], WAYPOINTS["ward_door"], (bx, 0.0), stand], STAND_TOL)
             yield from self.turn_to(side * math.pi / 2)
-            self.log(f"4/5 placing the parcel on BED-{self.bed}'s table")
+            self.end_stage(3)
+            self.start_stage(f"4/5 placing the parcel on BED-{self.bed}'s table")
             yield from self.place()
             yield from self.wait(1.0)
             p = self.parcel_pos()
             on_table = abs(p[0] - bx) < 0.25 and 2.5 < side * p[1] < 2.9 and abs(p[2] - (TABLE_TOP + PARCEL_HALF_HEIGHT)) < 0.03
             self.log("  parcel is on the table" if on_table else f"  parcel ended at {np.round(p, 2)}, not on the table")
-            self.log("5/5 returning to the dock")
+            self.end_stage(4)
+            self.start_stage("5/5 returning to the dock")
             yield from self.walk([(bx, 0.0), WAYPOINTS["ward_door"], WAYPOINTS["lobby_door"], WAYPOINTS["dock"]])
+            self.end_stage(5)
             p = self.parcel_pos()
             on_table = abs(p[0] - bx) < 0.25 and 2.5 < side * p[1] < 2.9 and abs(p[2] - (TABLE_TOP + PARCEL_HALF_HEIGHT)) < 0.03
             self.result = on_table
