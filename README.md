@@ -103,6 +103,7 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | `deliver.py` | the full mission: fetch the parcel and deliver it to a bed |
 | `make_video.py` | records the mission to `docs/` as an MP4 and a GIF (needs `ffmpeg`) |
 | `make_home_key.py` | rebuilds the `home` start pose saved in the scene |
+| `test_all_beds.py` | tests the mission for all 6 beds and saves the times to `results/all_beds.csv` |
 
 ## Open the scene in MuJoCo
 
@@ -149,16 +150,24 @@ To record your own video (with `sudo apt install ffmpeg` installed first):
 ~/mujoco_env/bin/python make_video.py --bed 2
 ```
 
-### Time per stage (my test runs)
+### Test results for all 6 beds
 
-| Stage | BED-4 | BED-2 |
-|---|---|---|
-| 1. Walk to the counter | 33.8 s | 33.8 s |
-| 2. Pick the parcel | 13.1 s | 13.1 s |
-| 3. Walk to the bed | 36.0 s | 43.6 s |
-| 4. Place the parcel | 13.1 s | 13.1 s |
-| 5. Return to the dock | 44.6 s | 50.0 s |
-| **Total** | **140.6 s** | **153.7 s** |
+I ran the full mission for every bed on my own computer:
+
+```bash
+~/mujoco_env/bin/python test_all_beds.py
+```
+
+| Bed | Result | Walk to counter | Pick | Walk to bed | Place | Return | Total |
+|---|---|---|---|---|---|---|---|
+| BED-1 | PASS | 33.8 s | 13.1 s | 38.1 s | 13.1 s | 45.4 s | **143.7 s** |
+| BED-2 | PASS | 33.8 s | 13.1 s | 43.6 s | 13.1 s | 50.0 s | **153.7 s** |
+| BED-3 | PASS | 33.8 s | 13.1 s | 47.2 s | 13.1 s | 54.5 s | **161.8 s** |
+| BED-4 | PASS | 33.8 s | 13.1 s | 36.0 s | 13.1 s | 44.6 s | **140.7 s** |
+| BED-5 | PASS | 33.8 s | 13.1 s | 41.0 s | 13.1 s | 48.9 s | **150.0 s** |
+| BED-6 | PASS | 33.8 s | 13.1 s | 45.6 s | 13.1 s | 53.7 s | **159.3 s** |
+
+The raw numbers are in [results/all_beds.csv](results/all_beds.csv).
 
 Walking takes more than 80% of the mission, so faster walking would save the most time.
 
