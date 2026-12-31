@@ -104,6 +104,7 @@ Waypoints and workflows live on Cyberwave. They are not part of the MuJoCo expor
 | `make_video.py` | records the mission to `docs/` as an MP4 and a GIF (needs `ffmpeg`) |
 | `make_home_key.py` | rebuilds the `home` start pose saved in the scene |
 | `test_all_beds.py` | tests the mission for all 6 beds and saves the times to `results/all_beds.csv` |
+| `plot_results.py` | draws the chart of stage times from `results/all_beds.csv` |
 
 ## Open the scene in MuJoCo
 
@@ -168,6 +169,8 @@ I ran the full mission for every bed on my own computer:
 | BED-6 | PASS | 33.8 s | 13.1 s | 45.6 s | 13.1 s | 53.7 s | **159.3 s** |
 
 The raw numbers are in [results/all_beds.csv](results/all_beds.csv).
+
+![Time per stage for all 6 beds](docs/stage_times.png)
 
 Walking takes more than 80% of the mission, so faster walking would save the most time.
 
